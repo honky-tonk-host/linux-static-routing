@@ -1,0 +1,12 @@
+# PC3 - /etc/netplan/00-installer-config.yaml
+network:
+  version: 2
+  ethernets:
+    enp0s3:              # VirtualBox NAT (Internet)
+      dhcp4: true
+    enp0s8:              # Internal Network "red2" (towards PC2)
+      dhcp4: false
+      addresses: [10.14.208.5/30]
+      routes:
+        - to: 10.14.208.0/30   # static route back to red1
+          via: 10.14.208.6     # PC2

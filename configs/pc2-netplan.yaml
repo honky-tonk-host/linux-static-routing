@@ -1,0 +1,13 @@
+# PC2 (router) - /etc/netplan/00-installer-config.yaml
+network:
+  version: 2
+  ethernets:
+    enp0s3:              # Internal Network "red1" (towards PC1)
+      dhcp4: false
+      addresses: [10.14.208.1/30]
+    enp0s8:              # Internal Network "red2" (towards PC3)
+      dhcp4: false
+      addresses: [10.14.208.6/30]
+      routes:
+        - to: default
+          via: 10.14.208.5   # PC3 (Internet exit)
